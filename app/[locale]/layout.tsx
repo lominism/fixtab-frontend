@@ -1,5 +1,4 @@
 import { AppProvider } from "@/providers";
-import { ThemeProvider } from "@/providers/ThemeProvider";
 import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
@@ -36,23 +35,16 @@ export default async function RootLayout({
   // }
 
   return (
-    <html lang={locale} data-lang={locale}>
+    <html lang={locale} data-lang={locale} suppressHydrationWarning>
       <body
         className={`${notoSansThai.variable} ${notoSans.variable} antialiased`}
         suppressHydrationWarning={true}
         style={{ backgroundColor: "var(--fx-bg)" }}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider locale={locale}>
-            <AppProvider>{children}</AppProvider>
-            <Toaster richColors />
-          </NextIntlClientProvider>
-        </ThemeProvider>
+        <NextIntlClientProvider locale={locale}>
+          <AppProvider>{children}</AppProvider>
+          <Toaster richColors />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
