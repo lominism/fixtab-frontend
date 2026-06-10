@@ -13,12 +13,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenuButton, useSidebar } from "@/components/ui/sidebar";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { useAuth } from "@/providers/AuthProvider";
 import { useWorkspace } from "@/providers/WorkspaceProvider";
 
 const ProfileAccount = () => {
   const { isMobile } = useSidebar();
   const { currentUser } = useWorkspace();
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/auth/login");
+  };
 
   const fullName = `${currentUser.firstName} ${currentUser.lastName}`;
   const initials = `${currentUser.firstName.charAt(0)}${currentUser.lastName.charAt(
@@ -85,7 +93,7 @@ const ProfileAccount = () => {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
+        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
           <LogOut />
           Log out
         </DropdownMenuItem>
