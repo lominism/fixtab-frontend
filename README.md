@@ -1,4 +1,4 @@
-# fixtab-frontend3
+# fixtab-frontend
 
 A Next.js 16 (App Router) front-end shell for Fixtab, forked from
 `fixtab-backoffice-v4` and stripped down to a clean, backend-free starting point.
