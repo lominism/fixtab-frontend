@@ -60,7 +60,7 @@ export function WorkSpaceSwitcher() {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground text-sidebar-foreground h-14 transition-all duration-200 hover:bg-sidebar-accent rounded-xl"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground data-[state=open]:border-white/20 text-sidebar-foreground h-14 transition-all duration-200 hover:bg-sidebar-accent hover:border-white/20 rounded-xl border border-white/10"
             >
               <Avatar className="rounded-lg h-9 w-9">
                 <AvatarImage

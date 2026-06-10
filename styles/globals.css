@@ -42,11 +42,11 @@
 
   /* ---------- shadcn Sidebar — Fixtab dark theme ---------- */
   --sidebar:                    oklch(0.17 0.018 251);   /* #171c27 */
-  --sidebar-foreground:         oklch(0.61 0.018 251);   /* #888f9e */
+  --sidebar-foreground:         oklch(0.76 0.015 251);   /* brighter for readability */
   --sidebar-primary:            oklch(0.21 0.020 251);   /* #212838 — active bg */
   --sidebar-primary-foreground: oklch(1 0 0);            /* white */
   --sidebar-accent:             oklch(0.19 0.018 251);   /* #1d2330 — hover bg */
-  --sidebar-accent-foreground:  oklch(0.80 0.010 251);   /* #c9ced8 — hover text */
+  --sidebar-accent-foreground:  oklch(0.90 0.008 251);   /* brighter hover text */
   --sidebar-border:             oklch(0.22 0.018 251);   /* #232836 */
   --sidebar-ring:               oklch(0.65 0.22 25);     /* #f43f3f */
 

@@ -30,7 +30,7 @@ const ProfileAccount = () => {
       <DropdownMenuTrigger asChild>
         <SidebarMenuButton
           size="lg"
-          className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground data-[state=open]:border-white/20 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:border-white/20 border border-white/10 rounded-lg transition-colors"
         >
           <Avatar className="h-8 w-8 rounded-lg">
             <AvatarImage src={currentUser.avatar || ""} />

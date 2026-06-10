@@ -38,7 +38,7 @@ export function LanguageSwitcher() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-full px-3 border border-sidebar-border bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          className="h-8 w-full px-3 border border-sidebar-ring/35 bg-sidebar-ring/8 text-sidebar-foreground hover:bg-sidebar-ring/15 hover:text-sidebar-accent-foreground hover:border-sidebar-ring/55 transition-colors"
         >
           <Globe className="h-4 w-4" />
           <span>{languages.find((lang) => lang.code === locale)?.name}</span>

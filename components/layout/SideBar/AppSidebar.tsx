@@ -19,12 +19,17 @@ import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher/LanguageS
 import { WorkSpaceSwitcher } from "@/components/shared/WorkSpaceSwitcher";
 import { Link } from "@/i18n/navigation";
 import {
+  Briefcase,
   Building2,
+  ClipboardList,
   Columns3Cog,
   Contact2,
+  GitBranch,
+  Package,
   Settings2,
-  SquareTerminal,
+  Star,
   Users2,
+  Wrench,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
@@ -78,16 +83,68 @@ const AppSidebar = React.memo(
     const locale = useLocale();
 
     const data = {
+      jobmenu: [
+        {
+          title: (
+            <>
+              <ClipboardList size={16} />
+              {t("tasks")}
+            </>
+          ),
+          url: "/tasks",
+          isActive: slug.startsWith(`/${locale}/tasks`),
+        },
+        {
+          title: (
+            <>
+              <Wrench size={16} />
+              {t("technicians")}
+            </>
+          ),
+          url: "/technicians",
+          isActive: slug.startsWith(`/${locale}/technicians`),
+        },
+        {
+          title: (
+            <>
+              <Star size={16} />
+              {t("reviews")}
+            </>
+          ),
+          url: "/reviews",
+          isActive: slug.startsWith(`/${locale}/reviews`),
+        },
+      ],
       orgmenu: [
         {
           title: (
             <>
               <Building2 size={16} />
-              {t("allUnits")}
+              {t("companies")}
             </>
           ),
-          url: "/units",
-          isActive: slug.startsWith(`/${locale}/units`),
+          url: "/companies",
+          isActive: slug.startsWith(`/${locale}/companies`),
+        },
+        {
+          title: (
+            <>
+              <GitBranch size={16} />
+              {t("branches")}
+            </>
+          ),
+          url: "/branches",
+          isActive: slug.startsWith(`/${locale}/branches`),
+        },
+        {
+          title: (
+            <>
+              <Package size={16} />
+              {t("products")}
+            </>
+          ),
+          url: "/products",
+          isActive: slug.startsWith(`/${locale}/products`),
         },
       ],
       settingsmenu: [
@@ -134,9 +191,15 @@ const AppSidebar = React.memo(
 
         <SidebarContent className="px-3 select-none gap-6">
           <MenuGroup
+            data={data.jobmenu}
+            groupTitle="heading.JobsManagement"
+            groupIcon={<Briefcase className="mr-2" size={16} />}
+          />
+
+          <MenuGroup
             data={data.orgmenu}
             groupTitle="heading.OrgManagement"
-            groupIcon={<SquareTerminal className="mr-2" size={16} />}
+            groupIcon={<Building2 className="mr-2" size={16} />}
           />
 
           <MenuGroup
