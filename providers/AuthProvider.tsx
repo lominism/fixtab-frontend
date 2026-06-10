@@ -24,6 +24,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
       setLoading(false);
+
+      if (firebaseUser) {
+        document.cookie = "fb-auth=1; path=/; SameSite=Lax";
+      } else {
+        document.cookie =
+          "fb-auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      }
     });
 
     return () => unsubscribe();

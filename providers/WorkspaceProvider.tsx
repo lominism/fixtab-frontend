@@ -8,11 +8,11 @@ import {
   useState,
 } from "react";
 import {
-  mockCurrentUser,
   mockWorkspaces,
   type CurrentUser,
   type Workspace,
 } from "@/lib/mock-data";
+import { useAuth } from "./AuthProvider";
 
 type WorkspaceContextType = {
   workspaces: Workspace[];
@@ -27,8 +27,21 @@ const WorkspaceContext = createContext<WorkspaceContextType | undefined>(
 );
 
 export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   const [workspaces, setWorkspaces] = useState<Workspace[]>(mockWorkspaces);
   const [selectedId, setSelectedId] = useState<string>(mockWorkspaces[0].id);
+
+  const currentUser = useMemo<CurrentUser>(() => {
+    const displayName = user?.displayName ?? "";
+    const [firstName = "", ...rest] = displayName.split(" ");
+    const lastName = rest.join(" ");
+    return {
+      firstName,
+      lastName,
+      email: user?.email ?? "",
+      avatar: user?.photoURL ?? "",
+    };
+  }, [user]);
 
   const selectWorkspace = useCallback((id: string) => {
     setSelectedId(id);
@@ -55,11 +68,11 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     () => ({
       workspaces,
       selectedWorkspace,
-      currentUser: mockCurrentUser,
+      currentUser,
       selectWorkspace,
       addWorkspace,
     }),
-    [workspaces, selectedWorkspace, selectWorkspace, addWorkspace]
+    [workspaces, selectedWorkspace, currentUser, selectWorkspace, addWorkspace]
   );
 
   return (

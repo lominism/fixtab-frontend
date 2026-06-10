@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { syncUser } from "@/lib/syncUser";
 import { useRouter, Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +38,7 @@ export default function RegisterPage() {
       await updateProfile(user, {
         displayName: `${firstName.trim()} ${lastName.trim()}`,
       });
+      await syncUser(user);
       router.push("/units");
     } catch (error: unknown) {
       const message =
